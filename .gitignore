@@ -1,0 +1,24 @@
+# Build outputs
+out/
+build/
+dist/
+*.img
+*.bin
+*.tar
+*.tar.md5
+*.zip
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+credentials/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
