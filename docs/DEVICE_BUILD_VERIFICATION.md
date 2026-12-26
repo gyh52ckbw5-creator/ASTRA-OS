@@ -74,3 +74,19 @@ Interpretation:
 - These values improve firmware research matching but do not alone prove that a downloaded firmware package is safe to flash. Verify exact model, bootloader revision, CSC, package integrity and a tested restore procedure before any write operation.
 
 All commands in this update were read-only. No device state was changed.
+
+
+## Bootloader and verified-boot state — 2026-12-27
+
+Read-only ADB results:
+
+| Property | Observed value |
+|---|---|
+| `ro.boot.flash.locked` | `1` |
+| `ro.boot.vbmeta.device_state` | `locked` |
+
+Interpretation:
+- The bootloader reports a locked state and Android Verified Boot reports the vbmeta device state as locked.
+- Enabling the OEM unlocking developer option, if previously enabled, did not unlock the bootloader.
+- Do not attempt unlock or flashing during this phase. Unlocking may wipe user data and may permanently affect Samsung Knox-dependent features. A device-specific, tested recovery path is still required.
+- All checks were read-only; no device state was changed.
