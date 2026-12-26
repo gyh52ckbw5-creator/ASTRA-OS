@@ -53,3 +53,24 @@ A December 2026 upstream Linux patch series proposes initial Exynos5515 SoC devi
 https://lkml.iu.edu/2612.2/15187.html
 
 Treat upstream patch status as work-in-progress until merged and tested. Exact Samsung kernel source, board DTS and peripheral dependencies still need to be obtained and audited.
+
+
+## Additional CSC and build identity — 2026-12-27
+
+Additional read-only ADB results:
+
+| Property | Observed value |
+|---|---|
+| `ro.csc.sales_code` | `TUR` |
+| `persist.sys.omc` | Empty / no value returned |
+| `ro.boot.carrierid` | Empty / no value returned |
+| `ro.build.fingerprint` | `samsung/heartblue/heartbl:16/BP2A.250325.020/R910XXS2DZG3:user/release-keys` |
+| `ro.build.version.incremental` | `R910XXS2DZG3` |
+
+Interpretation:
+- `TUR` is the reported sales/CSC code and indicates the Turkey software sales region for this build.
+- Empty OMC and carrier properties are not evidence of a fault; they simply did not return values.
+- The build fingerprint independently corroborates the product family, Android platform version, build ID and release-key build type.
+- These values improve firmware research matching but do not alone prove that a downloaded firmware package is safe to flash. Verify exact model, bootloader revision, CSC, package integrity and a tested restore procedure before any write operation.
+
+All commands in this update were read-only. No device state was changed.
